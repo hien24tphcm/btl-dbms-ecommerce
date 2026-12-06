@@ -1,0 +1,1635 @@
+﻿Changed database context to 'master'.
+Changed database context to 'QpDemoDB'.
+
+(100000 rows affected)
+
+(20 rows affected)
+
+(200 rows affected)
+
+(10000 rows affected)
+
+(20000 rows affected)
+
+(100000 rows affected)
+
+(300000 rows affected)
+categories  sellers     users       products    orders      order_items products_of_seller_1
+----------- ----------- ----------- ----------- ----------- ----------- --------------------
+         20         200       10000       20000      100000      300000                 8000
+
+(1 rows affected)
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 3 ms.
+SQL Server parse and compile time: 
+   CPU time = 31 ms, elapsed time = 35 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  sku                  name                                               price      
+----------- -------------------- -------------------------------------------------- -----------
+      12345 SKU-0012345          Product 12345                                              775
+
+(1 rows affected)
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 6 ms,  elapsed time = 6 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  sku                  name                                               price      
+----------- -------------------- -------------------------------------------------- -----------
+      12345 SKU-0012345          Product 12345                                              775
+
+(1 rows affected)
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 2 ms,  elapsed time = 4 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Table 'Products'. Scan count 1, logical reads 1186, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 30 ms,  elapsed time = 46 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  sku                  name                                               price      
+----------- -------------------- -------------------------------------------------- -----------
+      12345 SKU-0012345          Product 12345                                              775
+
+(1 rows affected)
+Table 'Products'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  sku                  name                                               price      
+----------- -------------------- -------------------------------------------------- -----------
+      12345 SKU-0012345          Product 12345                                              775
+
+(1 rows affected)
+Table 'Products'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 1374 ms, elapsed time = 1374 ms.
+order_id    status       name                                               qty         price       seller                                             category                                          
+----------- ------------ -------------------------------------------------- ----------- ----------- -------------------------------------------------- --------------------------------------------------
+       6639 delivered    Product 12629                                                1         283 Seller 94                                          Category 10                                       
+       6639 delivered    Product 127                                                  3         709 Seller 129                                         Category 8                                        
+       6639 delivered    Product 16378                                                2         996 Seller 62                                          Category 19                                       
+      76639 delivered    Product 10571                                                2         137 Seller 1                                           Category 12                                       
+      76639 delivered    Product 19588                                                3         766 Seller 88                                          Category 9                                        
+      76639 delivered    Product 8605                                                 1         395 Seller 50                                          Category 6                                        
+
+(6 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Sellers'. Scan count 0, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 0, logical reads 18, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 2, logical reads 6, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 1, logical reads 22, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+order_id    status       name                                               qty         price       seller                                             category                                          
+----------- ------------ -------------------------------------------------- ----------- ----------- -------------------------------------------------- --------------------------------------------------
+       6639 delivered    Product 12629                                                1         283 Seller 94                                          Category 10                                       
+       6639 delivered    Product 127                                                  3         709 Seller 129                                         Category 8                                        
+       6639 delivered    Product 16378                                                2         996 Seller 62                                          Category 19                                       
+      76639 delivered    Product 10571                                                2         137 Seller 1                                           Category 12                                       
+      76639 delivered    Product 19588                                                3         766 Seller 88                                          Category 9                                        
+      76639 delivered    Product 8605                                                 1         395 Seller 50                                          Category 6                                        
+
+(6 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Sellers'. Scan count 0, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 12, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 0, logical reads 18, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 2, logical reads 6, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 1, logical reads 22, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 1 ms,  elapsed time = 3 ms.
+SQL Server parse and compile time: 
+   CPU time = 4 ms, elapsed time = 5 ms.
+product_id  together   
+----------- -----------
+        265           1
+        757           1
+       1286           1
+       1399           1
+       1795           1
+       2743           1
+       3571           1
+       3749           1
+       4177           1
+       5789           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 818, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 31 ms,  elapsed time = 29 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  together   
+----------- -----------
+        265           1
+        757           1
+       1286           1
+       1399           1
+       1795           1
+       2743           1
+       3571           1
+       3749           1
+       4177           1
+       5789           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 818, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 25 ms,  elapsed time = 27 ms.
+SQL Server parse and compile time: 
+   CPU time = 13 ms, elapsed time = 13 ms.
+product_id  cnt        
+----------- -----------
+       3885           2
+      10869           2
+      13555           2
+      15058           2
+         67           1
+         87           1
+        144           1
+        152           1
+        161           1
+        179           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 100, logical reads 1082, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 11, logical reads 44, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 30 ms,  elapsed time = 31 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  cnt        
+----------- -----------
+       3885           2
+      10869           2
+      13555           2
+      15058           2
+         67           1
+         87           1
+        144           1
+        152           1
+        161           1
+        179           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 100, logical reads 1082, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 11, logical reads 44, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 32 ms,  elapsed time = 32 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Table 'OrderItems'. Scan count 12, logical reads 9408, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 1465 ms,  elapsed time = 869 ms.
+SQL Server parse and compile time: 
+   CPU time = 4 ms, elapsed time = 4 ms.
+product_id  together   
+----------- -----------
+        265           1
+        757           1
+       1286           1
+       1399           1
+       1795           1
+       2743           1
+       3571           1
+       3749           1
+       4177           1
+       5789           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  together   
+----------- -----------
+        265           1
+        757           1
+       1286           1
+       1399           1
+       1795           1
+       2743           1
+       3571           1
+       3749           1
+       4177           1
+       5789           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 9 ms, elapsed time = 9 ms.
+product_id  cnt        
+----------- -----------
+       3885           2
+      10869           2
+      13555           2
+      15058           2
+         67           1
+         87           1
+        144           1
+        152           1
+        161           1
+        179           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 100, logical reads 300, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 11, logical reads 44, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 5 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  cnt        
+----------- -----------
+       3885           2
+      10869           2
+      13555           2
+      15058           2
+         67           1
+         87           1
+        144           1
+        152           1
+        161           1
+        179           1
+
+(10 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 100, logical reads 300, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 11, logical reads 44, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 1 ms,  elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 17 ms, elapsed time = 23 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 785, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 70 ms,  elapsed time = 73 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 785, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 66 ms,  elapsed time = 69 ms.
+SQL Server parse and compile time: 
+   CPU time = 16 ms, elapsed time = 16 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 785, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 66 ms,  elapsed time = 68 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 785, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Categories'. Scan count 0, logical reads 40, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 69 ms,  elapsed time = 71 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 5 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Table 'OrderItems'. Scan count 2, logical reads 1570, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 528 ms,  elapsed time = 910 ms.
+SQL Server parse and compile time: 
+   CPU time = 15 ms, elapsed time = 17 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'OrderItems'. Scan count 2, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 376, lob physical reads 0, lob page server reads 0, lob read-ahead reads 910, lob page server read-ahead reads 0.
+Table 'OrderItems'. Segment reads 1, segment skipped 0.
+Table 'Categories'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 27 ms,  elapsed time = 30 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+category                                           revenue              items      
+-------------------------------------------------- -------------------- -----------
+Category 8                                                     15872986       15219
+Category 9                                                     15761134       15208
+Category 11                                                    15569120       15059
+Category 16                                                    15569065       15129
+Category 15                                                    15471960       15072
+Category 3                                                     15464556       15139
+Category 4                                                     15425583       14986
+Category 19                                                    15424324       15154
+Category 10                                                    15405782       14878
+Category 6                                                     15337190       15209
+Category 5                                                     15283392       15050
+Category 17                                                    15280930       14900
+Category 2                                                     15235767       14815
+Category 13                                                    15205236       14989
+Category 18                                                    15185144       14950
+Category 20                                                    14996549       14869
+Category 7                                                     14985168       14860
+Category 12                                                    14882851       14730
+Category 14                                                    14850039       14926
+Category 1                                                     14831040       14858
+
+(20 rows affected)
+Table 'OrderItems'. Scan count 2, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 178, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Segment reads 1, segment skipped 0.
+Table 'Categories'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 28 ms,  elapsed time = 30 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 3 ms,  elapsed time = 6 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 2 ms, elapsed time = 2 ms.
+product_id  name                                               price      
+----------- -------------------------------------------------- -----------
+      13189 Product 13189                                             1003
+      15378 Product 15378                                              996
+      17567 Product 17567                                              989
+      19756 Product 19756                                              982
+       1647 Product 1647                                               949
+       3836 Product 3836                                               942
+       6025 Product 6025                                               935
+       8214 Product 8214                                               928
+      19159 Product 19159                                              893
+       3239 Product 3239                                               853
+       5428 Product 5428                                               846
+       7617 Product 7617                                               839
+       9806 Product 9806                                               832
+      11995 Product 11995                                              825
+      14184 Product 14184                                              818
+       9209 Product 9209                                               743
+      11398 Product 11398                                              736
+      13587 Product 13587                                              729
+      15776 Product 15776                                              722
+      17965 Product 17965                                              715
+
+(20 rows affected)
+Table 'Products'. Scan count 1, logical reads 197, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 2 ms,  elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  name                                               price      
+----------- -------------------------------------------------- -----------
+         81 Product 81                                                1007
+       1081 Product 1081                                              1007
+       2081 Product 2081                                              1007
+       3081 Product 3081                                              1007
+       4081 Product 4081                                              1007
+       5081 Product 5081                                              1007
+       6081 Product 6081                                              1007
+       7081 Product 7081                                              1007
+       8081 Product 8081                                              1007
+       9081 Product 9081                                              1007
+      10081 Product 10081                                             1007
+      11081 Product 11081                                             1007
+      12081 Product 12081                                             1007
+      13081 Product 13081                                             1007
+      14081 Product 14081                                             1007
+      15081 Product 15081                                             1007
+      16081 Product 16081                                             1007
+      17081 Product 17081                                             1007
+      18081 Product 18081                                             1007
+      19081 Product 19081                                             1007
+
+(20 rows affected)
+Table 'Products'. Scan count 1, logical reads 24516, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 26 ms,  elapsed time = 27 ms.
+
+ SQL Server Execution Times:
+   CPU time = 26 ms,  elapsed time = 27 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 3 ms.
+usecounts   cacheobjtype                                       sql_text                                                                                                                                                                                                                                                        
+----------- -------------------------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+          2 Compiled Plan                                      (@sid INT)/*qp5*/ SELECT TOP (20) product_id, name, price FROM dbo.Products WHERE seller_id = @sid ORDER BY pr                                                                                                                                                  
+
+(1 rows affected)
+
+ SQL Server Execution Times:
+   CPU time = 3 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 2 ms, elapsed time = 2 ms.
+product_id  name                                               price      
+----------- -------------------------------------------------- -----------
+         81 Product 81                                                1007
+       1081 Product 1081                                              1007
+       2081 Product 2081                                              1007
+       3081 Product 3081                                              1007
+       4081 Product 4081                                              1007
+       5081 Product 5081                                              1007
+       6081 Product 6081                                              1007
+       7081 Product 7081                                              1007
+       8081 Product 8081                                              1007
+       9081 Product 9081                                              1007
+      10081 Product 10081                                             1007
+      11081 Product 11081                                             1007
+      12081 Product 12081                                             1007
+      13081 Product 13081                                             1007
+      14081 Product 14081                                             1007
+      15081 Product 15081                                             1007
+      16081 Product 16081                                             1007
+      17081 Product 17081                                             1007
+      18081 Product 18081                                             1007
+      19081 Product 19081                                             1007
+
+(20 rows affected)
+Table 'Products'. Scan count 1, logical reads 1187, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 9 ms,  elapsed time = 8 ms.
+
+ SQL Server Execution Times:
+   CPU time = 12 ms,  elapsed time = 10 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 2 ms.
+product_id  name                                               price      
+----------- -------------------------------------------------- -----------
+      13189 Product 13189                                             1003
+      15378 Product 15378                                              996
+      17567 Product 17567                                              989
+      19756 Product 19756                                              982
+       1647 Product 1647                                               949
+       3836 Product 3836                                               942
+       6025 Product 6025                                               935
+       8214 Product 8214                                               928
+      19159 Product 19159                                              893
+       3239 Product 3239                                               853
+       5428 Product 5428                                               846
+       7617 Product 7617                                               839
+       9806 Product 9806                                               832
+      11995 Product 11995                                              825
+      14184 Product 14184                                              818
+       9209 Product 9209                                               743
+      11398 Product 11398                                              736
+      13587 Product 13587                                              729
+      15776 Product 15776                                              722
+      17965 Product 17965                                              715
+
+(20 rows affected)
+Table 'Products'. Scan count 1, logical reads 197, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 3 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+product_id  name                                               price      
+----------- -------------------------------------------------- -----------
+         81 Product 81                                                1007
+       1081 Product 1081                                              1007
+       2081 Product 2081                                              1007
+       3081 Product 3081                                              1007
+       4081 Product 4081                                              1007
+       5081 Product 5081                                              1007
+       6081 Product 6081                                              1007
+       7081 Product 7081                                              1007
+       8081 Product 8081                                              1007
+       9081 Product 9081                                              1007
+      10081 Product 10081                                             1007
+      11081 Product 11081                                             1007
+      12081 Product 12081                                             1007
+      13081 Product 13081                                             1007
+      14081 Product 14081                                             1007
+      15081 Product 15081                                             1007
+      16081 Product 16081                                             1007
+      17081 Product 17081                                             1007
+      18081 Product 18081                                             1007
+      19081 Product 19081                                             1007
+
+(20 rows affected)
+Table 'Products'. Scan count 1, logical reads 24516, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 27 ms,  elapsed time = 25 ms.
+
+ SQL Server Execution Times:
+   CPU time = 27 ms,  elapsed time = 25 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 3 ms, elapsed time = 6 ms.
+n          
+-----------
+          3
+
+(1 rows affected)
+Table 'Products'. Scan count 0, logical reads 9, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 1, logical reads 22, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+n          
+-----------
+          3
+
+(1 rows affected)
+Table 'Products'. Scan count 0, logical reads 9, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Orders'. Scan count 1, logical reads 22, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          3
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          9
+
+(1 rows affected)
+           
+-----------
+          6
+
+(1 rows affected)
+kieu         so_entry_trong_cache tong_usecounts
+------------ -------------------- --------------
+literal (6b)                   20             20
+tham so (6c)                    1             20
+
+(2 rows affected)
+SQL Server parse and compile time: 
+   CPU time = 3 ms, elapsed time = 6 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          1          22                 22
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 139, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 5 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          1          22                 22
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 140, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 5 ms, elapsed time = 7 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          2         667                700
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 4339, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 384, logical reads 1156, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 17 ms,  elapsed time = 17 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          2         667                700
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 4340, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 384, logical reads 1156, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 13 ms,  elapsed time = 16 ms.
+SQL Server parse and compile time: 
+   CPU time = 4 ms, elapsed time = 7 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          3       12503              22754
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 136795, physical reads 0, page server reads 0, read-ahead reads 32, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12122, logical reads 36497, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 527 ms,  elapsed time = 527 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          3       12503              22754
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 136796, physical reads 0, page server reads 0, read-ahead reads 32, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12122, logical reads 36497, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 496 ms,  elapsed time = 497 ms.
+SQL Server parse and compile time: 
+   CPU time = 2 ms, elapsed time = 6 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          4       19999             727558
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 4372723, physical reads 0, page server reads 0, read-ahead reads 1933, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 387192, logical reads 1166006, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 15478 ms,  elapsed time = 15763 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+k           reachable   so_dong_trung_gian
+----------- ----------- ------------------
+          4       19999             727558
+
+(1 rows affected)
+Table 'Worktable'. Scan count 2, logical reads 4372724, physical reads 0, page server reads 0, read-ahead reads 1933, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 387192, logical reads 1166006, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 15120 ms,  elapsed time = 15484 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 34 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 1 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 21 ms, elapsed time = 22 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 3 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 1 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          1          22           28.816000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 25 ms,  elapsed time = 33 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          1          22            4.100000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 3 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 27 ms, elapsed time = 40 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 7 ms,  elapsed time = 6 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          2         667           49.754000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 37 ms,  elapsed time = 51 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 48, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 51, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 2 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 8 ms,  elapsed time = 7 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          2         667           12.215000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 10 ms,  elapsed time = 11 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 2 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 48, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 51, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 8 ms,  elapsed time = 8 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 23 ms, elapsed time = 23 ms.
+Table 'OrderItems'. Scan count 646, logical reads 2634, physical reads 0, page server reads 0, read-ahead reads 29, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 23896, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 100 ms,  elapsed time = 99 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          3       12503          126.984000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 42, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 137 ms,  elapsed time = 138 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 17 ms, elapsed time = 21 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 18 ms, elapsed time = 18 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 9 ms,  elapsed time = 7 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 17 ms, elapsed time = 22 ms.
+Table 'OrderItems'. Scan count 646, logical reads 2634, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 23896, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 105 ms,  elapsed time = 105 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          3       12503          163.672000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 42, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 175 ms,  elapsed time = 182 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 17 ms, elapsed time = 20 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 18 ms, elapsed time = 18 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 9 ms,  elapsed time = 6 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 20 ms, elapsed time = 20 ms.
+Table 'OrderItems'. Scan count 646, logical reads 2634, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 23896, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 92 ms,  elapsed time = 103 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 44 ms, elapsed time = 44 ms.
+Table 'OrderItems'. Scan count 2, logical reads 1066, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 16179, physical reads 0, page server reads 0, read-ahead reads 17, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 200 ms,  elapsed time = 204 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          4       19999          385.034000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 66, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 3 ms.
+
+ SQL Server Execution Times:
+   CPU time = 405 ms,  elapsed time = 426 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 0, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 17 ms, elapsed time = 18 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 113, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 12, logical reads 36, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 18 ms, elapsed time = 18 ms.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 1303, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'OrderItems'. Scan count 372, logical reads 1210, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 6 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 20 ms, elapsed time = 20 ms.
+Table 'OrderItems'. Scan count 646, logical reads 2634, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 23896, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 109 ms,  elapsed time = 109 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 43 ms, elapsed time = 43 ms.
+Table 'OrderItems'. Scan count 2, logical reads 1066, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 2, logical reads 16179, physical reads 0, page server reads 0, read-ahead reads 21, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 216 ms,  elapsed time = 285 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+k           reachable   elapsed_ms         
+----------- ----------- -------------------
+          4       19999          462.585000
+Table '#visited____________________________________________________________________________________________________________000000000007'. Scan count 1, logical reads 66, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 2 ms.
+
+ SQL Server Execution Times:
+   CPU time = 435 ms,  elapsed time = 509 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.

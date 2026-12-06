@@ -1,0 +1,233 @@
+\subsection{Query Processing}
+\label{subsec:qp}
+
+Mục này nghiên cứu và đối chiếu cơ chế \textit{xử lý truy vấn} (\textit{Query Processing}) giữa \textbf{Microsoft SQL Server} (2017--2025, thực nghiệm trên SQL Server 2022 Developer) và \textbf{Neo4j} (Cypher 25 / bản current, thực nghiệm trên Neo4j 5.26 Community) trong bối cảnh nền tảng thương mại điện tử đa gian hàng \textbf{NovaMart}. Dựa trên tài liệu chính thức của Microsoft Learn và Neo4j Documentation~\cite{qp_ms_arch,qp_ms_iqp,qp_neo4j_plans,qp_neo4j_runtimes,qp_neo4j_tuning,qp_neo4j_caching,qp_neo4j_stats}, hai hệ thống được so sánh về vòng đời truy vấn, bộ tối ưu hóa (\textit{Optimizer/Planner}), mô hình thực thi, bộ nhớ đệm kế hoạch (\textit{Plan Cache}), tối ưu thích ứng và thực nghiệm đối chứng 7 kịch bản trên cùng tập dữ liệu tất định.
+
+% ----------------------------------------------------------------------------
+\subsubsection{Tổng quan kiến trúc xử lý truy vấn}
+\label{subsubsec:qp-arch}
+
+Cả MS SQL Server và Neo4j đều tuân theo kiến trúc khai báo: người dùng mô tả \textit{kết quả cần lấy} (bằng T-SQL hoặc Cypher), còn hệ quản trị chịu trách nhiệm phân tích cú pháp, lập kế hoạch thực thi và truy xuất dữ liệu~\cite{qp_ms_arch,qp_neo4j_plans}. Bảng~\ref{tab:qp-overview} tổng hợp các điểm tương đồng và khác biệt nền tảng giữa hai hệ thống.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Tổng quan so sánh kiến trúc Query Processing: MS SQL Server và Neo4j}
+\label{tab:qp-overview}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Tiêu chí & \textbf{MS SQL Server} & \textbf{Neo4j} \\
+\midrule
+Mô hình dữ liệu & Quan hệ (bảng, hàng, cột) & Đồ thị thuộc tính (node, relationship, property) \\
+Ngôn ngữ truy vấn & T-SQL (khai báo trên đại số quan hệ) & Cypher (khai báo mẫu đồ thị cần khớp) \\
+Pipeline xử lý & Parser $\rightarrow$ Bound/Algebrizer Tree $\rightarrow$ Query Optimizer $\rightarrow$ Execution Plan $\rightarrow$ Relational/Storage Engine & Parser $\rightarrow$ Planner (Logical Plan) $\rightarrow$ Physical Plan $\rightarrow$ Cypher Runtime \\
+Kiểu optimizer & Cost-based, dựa trên statistics cột và chỉ mục & Cost-based (\texttt{IDP}), dựa trên thống kê label, relationship và index \\
+Chiến lược tìm plan & Không duyệt vét cạn; chọn plan đủ gần chi phí tối thiểu trong ngưỡng thời gian & Mặc định \texttt{planner=cost} (\texttt{IDP}, có giới hạn); \texttt{planner=dp} duyệt toàn bộ \\
+Chế độ / Runtime thực thi & \textit{Row mode} và \textit{Batch mode} (vector hóa theo lô) & Ba runtime: \texttt{Slotted}, \texttt{Pipelined}, \texttt{Parallel} \\
+Song song nội truy vấn & Có (parallel plan theo mức DOP) & Chỉ có ở \texttt{Parallel runtime} (Enterprise, truy vấn chỉ đọc) \\
+Plan cache & Plan Cache (\texttt{OBJCP}, \texttt{SQLCP}\ldots), khớp văn bản từng ký tự và \texttt{SET} options & Query caches nhiều tầng theo từng database; phân biệt khóa theo kiểu tham số \\
+Tối ưu thích ứng & Họ tính năng \textit{Intelligent Query Processing} (IQP) kết hợp Query Store & Replanning tự động khi thống kê thay đổi vượt ngưỡng hoặc đổi schema \\
+Công cụ xem plan & Estimated / Actual Execution Plan, Live Query Statistics, DMV & \texttt{EXPLAIN}, \texttt{PROFILE}, JSON query log, Cypher metrics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Vòng đời của một truy vấn:}
+\begin{itemize}
+    \item \textbf{MS SQL Server}~\cite{qp_ms_arch}: \textit{Parser} quét câu lệnh T-SQL và tách thành các đơn vị logic, tạo \textit{query tree} (\textit{sequence tree}). Sau bước phân giải tên đối tượng (\textit{Algebrizer / bound tree}) có áp dụng \textit{constant folding} (tính trước biểu thức hằng) và trải phẳng view không đánh chỉ mục, \textit{Query Optimizer} phân tích các phương án truy cập bảng (seek, scan, thứ tự join) để chọn cây kế hoạch vật lý (\textit{execution plan}) có chi phí ước tính thấp nhất trong ngân sách thời gian. \textit{Relational Engine} thực thi kế hoạch và gọi \textit{Storage Engine} đọc/ghi rowset.
+        \item \textbf{Neo4j}~\cite{qp_neo4j_plans}: Câu Cypher mô tả mẫu đồ thị đi qua \textit{Parser} thành cây cú pháp trừu tượng (AST), qua \textit{Planner} (truy vấn trạng thái index, constraint, thống kê đồ thị) để dựng \textit{logical plan}, biên dịch sang \textit{physical plan} rồi giao cho \textit{Cypher Runtime} thực thi. Khác với SQL Server vốn chọn chế độ thực thi (row/batch) ngay trong optimizer, Neo4j tách bạch planner và runtime, cho phép chỉ định runtime cho từng truy vấn.
+        \end{itemize}
+
+        \paragraph{Bộ tối ưu hóa dựa trên chi phí (Cost-based Optimizer/Planner):}
+        Cả hai hệ thống đều dùng chiến lược dựa trên chi phí (\textit{cost-based}) và phụ thuộc vào độ chính xác của thống kê. SQL Server lưu histogram và density cho cột/chỉ mục; thống kê lỗi thời dễ dẫn tới chọn nhầm thứ tự join hoặc kiểu join~\cite{qp_ms_arch}. Neo4j thu thập số node theo label, số relationship theo type và hướng giữa các cặp label, cùng độ chọn lọc của index~\cite{qp_neo4j_stats}; tùy chọn \texttt{inferSchemaParts} giúp suy ra label từ relationship type để cải thiện ước lượng số dòng (\textit{Estimated Rows}). Trong khi bài toán khó nhất của SQL Server là tìm \textit{join order} tối ưu giữa nhiều bảng, thách thức cốt lõi của Neo4j là chọn đúng điểm neo (\textit{anchor node}) và hướng \textit{Expand} trên đồ thị.
+
+        % ----------------------------------------------------------------------------
+        \subsubsection{Cấu trúc Execution Plan, Mô hình thực thi và Xử lý song song}
+        \label{subsubsec:qp-exec}
+
+        \paragraph{Cấu trúc cây kế hoạch và toán tử đặc trưng:}
+        Kế hoạch thực thi của SQL Server là cây toán tử vật lý đọc từ lá lên gốc (các toán tử tiêu biểu gồm \texttt{Index Seek/Scan}, \texttt{Table Scan}, \texttt{Nested Loops}, \texttt{Hash Match}, \texttt{Merge Join}, \texttt{Sort}, \texttt{Aggregate}, \texttt{Index/Table Spool}), sử dụng \textit{worktable} trong \texttt{tempdb} cho dữ liệu trung gian và đo công việc bằng \textit{logical reads} (số trang 8~KB đọc từ Buffer Pool) cùng thời gian CPU/elapsed~\cite{qp_ms_arch}. Trong khi đó, Neo4j biểu diễn kế hoạch bằng cây nhị phân đọc từ dưới lên gốc \texttt{ProduceResults}, sử dụng \texttt{NodeIndexSeek}, \texttt{NodeByLabelScan}, \texttt{Expand(All)}, \texttt{Expand(Into)}, \texttt{Filter}, \texttt{Apply} (tương tự \textit{nested loops}, lặp vế phải cho từng hàng vế trái), \texttt{EagerAggregation} và đo chi phí trừu tượng qua \textit{DB Hits}~\cite{qp_neo4j_plans}. Phần lớn toán tử trong Neo4j hoạt động theo kiểu \textit{lazy} (đẩy dòng lên ngay), ngoại trừ các toán tử \textit{eager} như \texttt{Sort}, \texttt{EagerAggregation} hoặc \texttt{Eager} (đệm toàn bộ đầu vào trên heap để bảo đảm đúng đắn khi đọc và ghi chạm cùng thuộc tính).
+
+        \paragraph{Mô hình thực thi và Xử lý song song:}
+        SQL Server hỗ trợ hai cơ chế: \textbf{Row mode} (mô hình Volcano kéo từng hàng, tối ưu cho OLTP) và \textbf{Batch mode} (xử lý vector hóa nhiều hàng theo từng cột, giảm chi phí lời gọi hàm và toán tử \texttt{Exchange}, hỗ trợ dữ liệu nén từ Columnstore hoặc trực tiếp trên Rowstore từ SQL Server 2019)~\cite{qp_ms_arch,qp_ms_iqp}. Ở phía Neo4j, Cypher tách thành 3 runtime được đối chiếu trong Bảng~\ref{tab:qp-runtimes}~\cite{qp_neo4j_runtimes}.
+
+        \begin{table}[htbp]
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{4pt}
+        \caption{So sánh ba Cypher Runtime của Neo4j}
+        \label{tab:qp-runtimes}
+        \renewcommand{\arraystretch}{1.22}
+        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+        Đặc tính & \textbf{Slotted} & \textbf{Pipelined} & \textbf{Parallel} \\
+        \midrule
+        Mô hình luồng dữ liệu & Pull (Volcano / iterator) & Push & Push \\
+        Đơn vị xử lý & Từng hàng đơn lẻ & Batch (\textit{morsel}, 100--1.000 hàng) & Batch (\textit{morsel}) \\
+        Luồng CPU (1 truy vấn) & Đơn luồng & Đơn luồng & Đa luồng (Worker / Scheduler) \\
+        Cách thực thi & Interpreted (thông dịch) & Chủ yếu compiled (sinh mã) & Compiled hoặc interpreted \\
+        Loại truy vấn hỗ trợ & Đọc và ghi & Đọc và ghi & Chỉ đọc (\textit{Read-only}) \\
+        Phiên bản mặc định & Community Edition & Enterprise Edition \& Aura & Chỉ định \texttt{CYPHER runtime=parallel} \\
+        \bottomrule
+        \end{tabularx}
+        \end{table}
+
+        Về xử lý song song: SQL Server có thể sinh \textit{parallel plan} cho cả câu đọc lẫn tổng hợp lớn và tự điều chỉnh mức độ song song qua \textit{DOP feedback} (từ compat level 160, yêu cầu Query Store)~\cite{qp_ms_iqp}. Ngược lại, trên Neo4j, hai runtime \texttt{Slotted} và \texttt{Pipelined} chạy mỗi truy vấn trên một lõi (song song chủ yếu ở mức nhiều truy vấn OLTP đồng thời); chỉ \texttt{Parallel runtime} (độc quyền Enterprise) mới chia nhỏ toán tử như \texttt{PartitionedNodeByLabelScan} chạy đa luồng, song bị giới hạn ở truy vấn chỉ đọc, không tận dụng index cho \texttt{ORDER BY} và được khuyến nghị cho các truy vấn phân tích chạy lâu trên khoảng 500~ms~\cite{qp_neo4j_runtimes}.
+
+        % ----------------------------------------------------------------------------
+        \subsubsection{Plan Caching, Tham số hóa và Tối ưu thích ứng}
+        \label{subsubsec:qp-cache-iqp}
+
+        \paragraph{Cơ chế Plan Cache:}
+        SQL Server lưu kế hoạch trong các vùng cache bộ nhớ gồm \texttt{OBJCP} (stored procedure, function, trigger), \texttt{SQLCP} (truy vấn ad hoc, prepared, auto-parameterized), \texttt{PHDR} và \texttt{XPROC}~\cite{qp_ms_arch}. Một mục cache tách biệt \textit{Compiled Plan} (chỉ đọc, dùng chung) và \textit{Execution Context} (chứa giá trị tham số từng lần chạy); truy vấn chỉ tái sử dụng khi khớp từng ký tự văn bản và trùng bộ \texttt{SET} options (\texttt{ANSI\_NULLS}, \texttt{ARITHABORT}\ldots). Neo4j duy trì cache theo từng database qua nhiều tầng (pre-parse $\rightarrow$ AST $\rightarrow$ logical plan $\rightarrow$ physical plan $\rightarrow$ executable query)~\cite{qp_neo4j_caching}, tự động tham số hóa literal (ví dụ \texttt{\$autoint\_0}, \texttt{\$autostring\_1}) ở tầng AST, nhưng khóa của \textit{executable query cache} bao gồm cả \textbf{kiểu dữ liệu của tham số} (truyền số nguyên \texttt{1} và chuỗi \texttt{'1'} sẽ tạo hai mục cache riêng biệt).
+
+        \paragraph{Tối ưu thích ứng (IQP) và Replanning:}
+        Điểm chênh lệch lớn về công nghệ tối ưu thể hiện ở phản hồi lúc chạy (\textit{runtime feedback}). SQL Server sở hữu họ tính năng \textbf{Intelligent Query Processing (IQP)} tự điều chỉnh kế hoạch qua các thế hệ phiên bản (Bảng~\ref{tab:qp-iqp})~\cite{qp_ms_iqp}, trong khi Neo4j chưa có cơ chế feedback từ runtime về độ chênh lệch số hàng (\textit{CE feedback}) mà chủ yếu dựa vào chu kỳ \textit{replanning} khi cache bị xóa, cấu trúc index/constraint thay đổi hoặc khi đã qua thời gian \texttt{dbms.cypher.min\_\allowbreak replan\_\allowbreak interval} và mức sai lệch thống kê vượt ngưỡng \texttt{dbms.cypher.statistics\_\allowbreak divergence\_\allowbreak threshold} (giảm dần về 10\% sau khoảng 7 giờ)~\cite{qp_neo4j_tuning,qp_neo4j_stats}.
+
+        \begin{table}[htbp]
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{4pt}
+        \caption{Các tính năng Intelligent Query Processing (IQP) tiêu biểu trên MS SQL Server}
+        \label{tab:qp-iqp}
+        \renewcommand{\arraystretch}{1.22}
+        \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X}
+        \toprule
+        Tính năng IQP & \textbf{Phiên bản / Compat} & \textbf{Cơ chế tối ưu} \\
+        \midrule
+        Adaptive Joins (Batch mode) & 2017 / 140 & Chuyển đổi động giữa Hash Join và Nested Loops lúc chạy theo số hàng thực tế \\
+        Interleaved Execution & 2017 / 140 & Dùng cardinality thực tế của multi-statement TVF thay cho ước lượng cố định \\
+        Memory Grant Feedback & 2017--2022 & Tăng cấp phát bộ nhớ khi tràn \texttt{tempdb} (spill), thu hồi khi dư trên 50\% \\
+        Batch Mode on Rowstore & 2019 / 150 & Kích hoạt xử lý lô vector hóa trực tiếp trên bảng rowstore không cần columnstore \\
+        Scalar UDF Inlining \& Table Var. Deferred Comp. & 2019 / 150 & Biến hàm vô hướng thành biểu thức quan hệ; dùng số dòng thực của biến bảng \\
+        Parameter Sensitive Plan (PSP) Optimization & 2022 / 160 & Duy trì nhiều biến thể plan cho một câu lệnh tham số hóa khi dữ liệu phân phối lệch \\
+        CE Feedback \& DOP Feedback & 2022 / 160 & Tự hiệu chỉnh mô hình ước lượng số dòng và mức độ song song cho truy vấn lặp \\
+        OPPO, CE Feedback for Expressions, \texttt{OPTIMIZED\_\allowbreak SP\_\allowbreak EXECUTESQL} & 2025 / 170 & Chọn plan theo tham số \texttt{NULL}/\texttt{NOT NULL}; học CE biểu thức; giảm tranh chấp biên dịch \\
+        \bottomrule
+        \end{tabularx}
+        \end{table}
+
+        % ----------------------------------------------------------------------------
+        \subsubsection{Thực nghiệm Đối chứng Xử lý Truy vấn (7 Kịch bản)}
+        \label{subsubsec:qp-exp}
+
+        \paragraph{Môi trường, Dữ liệu tất định và Quy ước đo:}
+        Để tách bạch hành vi của bộ xử lý truy vấn khỏi bộ dữ liệu ứng dụng chính \texttt{ECommerceDB}, nhóm dựng cặp container Docker độc lập gồm \textbf{SQL Server 2022 Developer} (\texttt{qpdemo\_mssql}, CSDL \texttt{QpDemoDB}, \texttt{COMPATIBILITY\_LEVEL = 160}, Query Store bật, giới hạn 2 CPU và 2048~MB RAM) và \textbf{Neo4j 5.26.33 Community} (\texttt{qpdemo\_neo4j}, \texttt{Cypher 5}, \texttt{Planner COST}, \texttt{Runtime SLOTTED}, 2 CPU, Heap 1~GB, Page Cache 512~MB, dùng nhãn tiền tố \texttt{Qp}). Cả hai hệ quản trị được nạp cùng một tập dữ liệu sinh bằng công thức băm bậc hai tất định:
+        \begin{itemize}
+            \item \textbf{Quy mô:} 20 danh mục (\texttt{Categories}), 200 gian hàng (\texttt{Sellers}), 10.000 người mua (\texttt{Users}), 20.000 sản phẩm (\texttt{Products}), 100.000 đơn hàng (\texttt{Orders} / \texttt{PLACED}) và 300.000 chi tiết đơn (\texttt{OrderItems} / \texttt{CONTAINS}, mỗi đơn gồm đúng 3 sản phẩm phân biệt).
+                \item \textbf{Phân phối lệch có chủ đích:} Gian hàng số 1 sở hữu \textbf{8.000 sản phẩm (40\%)}, các gian hàng còn lại chỉ có khoảng 60--61 sản phẩm; cột \texttt{Products.description} được đệm 150--200 ký tự để bảng \texttt{Products} trải rộng 1.187 trang (phục vụ kiểm chứng \textit{parameter sniffing}).
+                    \item \textbf{Quy ước đo:} Trên SQL Server, mỗi truy vấn đo chạy 2 lần bằng \texttt{GO 2} qua \texttt{sqlcmd} với \texttt{STATISTICS IO, TIME ON} và lấy số liệu lần 2 (warm cache); trên Neo4j, đo bằng \texttt{cypher-shell --format verbose} với \texttt{PROFILE}, tách riêng thời gian chuẩn bị (\textit{ready to start}) và thời gian tiêu thụ kết quả (\textit{results consumed}). Vì \textit{logical reads} (trang 8~KB) và \textit{DB Hits} là hai đơn vị đo nội bộ khác nhau, phân tích tập trung vào \textbf{tỷ lệ cải thiện nội tại} và \textbf{hình dạng kế hoạch}; đầu ra dữ liệu của các kịch bản 2, 3, 4, 5 và 7 đã được đối chiếu trùng khớp 100\% giữa hai hệ quản trị (log gốc lưu tại \texttt{demoQuerryprocessing/\allowbreak results/\allowbreak mssql\_\allowbreak 20261130\_\allowbreak 193651.txt} và \texttt{neo4j\_\allowbreak 20261130\_\allowbreak 193651.txt}).
+                    \end{itemize}
+
+                    \paragraph{Kịch bản 1--4: Truy vấn điểm, Kết nối 5 thực thể, Duyệt nhiều bước và Tổng hợp toàn cục:}
+                    Bảng~\ref{tab:qp-kb1-4} tổng hợp kết quả thực nghiệm cho bốn kịch bản đầu tiên.
+
+                    \begin{table}[htbp]
+                    \centering
+                    \footnotesize
+                    \setlength{\tabcolsep}{3.5pt}
+                    \caption{Kết quả thực nghiệm Kịch bản 1--4 trên SQL Server 2022 và Neo4j 5.26.33}
+                    \label{tab:qp-kb1-4}
+                    \renewcommand{\arraystretch}{1.22}
+                    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                    \toprule
+                    Kịch bản & \textbf{MS SQL Server 2022 (Lần 2)} & \textbf{Neo4j 5.26.33 (PROFILE / Slotted)} \\
+                    \midrule
+                    \textbf{KB 1a:} Tìm theo \texttt{sku} (chưa index) & \texttt{Clustered Index Scan}: 1.187 reads; CPU 2~ms; elapsed 4~ms & \texttt{NodeByLabelScan + Filter}: 40.004 DB Hits; 117~ms (96 + 21~ms) \\
+                    \textbf{KB 1b:} Tìm theo \texttt{sku} (có index) & \texttt{Index Seek + Key Lookup}: \textbf{5 reads} (giảm 237,4$\times$); CPU 0~ms; elapsed 0~ms & \texttt{NodeIndexSeek}: \textbf{5 DB Hits} (giảm 8.000,8$\times$); 103~ms (102 + 1~ms) \\
+                    \textbf{KB 2:} Join 5 bảng lọc \texttt{user=4242, delivered} (FR-05, 6 dòng) & \textbf{70 reads} (\texttt{Orders} 22, \texttt{Products} 18, \texttt{Sellers} 12, \texttt{Categories} 12, \texttt{OrderItems} 6); CPU 0~ms; elapsed \textbf{1~ms} & \texttt{NodeUniqueIndexSeek} + 4$\times$\texttt{Expand(All)} + \texttt{Filter} + \texttt{Sort}: 327 DB Hits; 2.760~B; consume \textbf{1~ms} (plan lần đầu 706~ms) \\
+                    \textbf{KB 3a/3c:} Mua cùng SP 777 (2 bước, top 10) & Không \texttt{IX\_\allowbreak OrderItems\_\allowbreak product}: 818 reads, 27~ms $\rightarrow$ Có index: \textbf{36 reads} (giảm 22,7$\times$), \textbf{0~ms} & Không cần thêm index phụ: \textbf{126 DB Hits}; 3.536~B; consume \textbf{1~ms} (plan lần đầu 222~ms) \\
+                    \textbf{KB 3b/3d:} Khách cùng mua SP 777 (3 bước, top 10) & Không index: 1.126 reads, 32~ms $\rightarrow$ Có index: \textbf{344 reads} (giảm 3,3$\times$), \textbf{2~ms} & Không cần thêm index phụ: \textbf{1.402 DB Hits}; 31.640~B; consume \textbf{2~ms} (plan lần đầu 405~ms) \\
+                    \textbf{KB 4a/4b/4c:} Tổng hợp 300k dòng theo 20 danh mục (FR-10/FR-12) & 4a mặc định: 2.012 reads, CPU 66~ms, \textbf{69~ms}; 4b \texttt{MAXDOP 1}: 2.012 reads, \textbf{71~ms}; 4c Columnstore (\texttt{NCCI\_\allowbreak OrderItems}, Batch mode): 178 lob reads + 1.189 reads, CPU 28~ms, \textbf{30~ms} (nhanh hơn 2,3$\times$) & 4a (\texttt{Slotted}): \texttt{NodeByLabelScan} + \texttt{Expand(All)} + \texttt{EagerAggregation}: \textbf{720.081 DB Hits}; 8.408~B; consume \textbf{927~ms} (tổng 1.097~ms) \\
+                    \bottomrule
+                    \end{tabularx}
+                    \end{table}
+
+                    \textbf{Phân tích đối chứng KB 1--4:}
+                    (1) Ở \textbf{KB 1}, chỉ mục B+Tree/Range giúp cả hai DBMS loại bỏ bước quét toàn bảng/nhãn (SQL giảm 237,4$\times$ reads; Neo4j giảm 8.000,8$\times$ DB Hits).
+                    (2) Ở \textbf{KB 2} và \textbf{KB 3}, khi đã có chỉ mục khóa ngoại \texttt{IX\_\allowbreak OrderItems\_\allowbreak product}, SQL Server thực hiện join 5 bảng chỉ với 70 trang (1~ms) và 2--3 bước mua cùng trong 0--2~ms; tuy nhiên, thiếu chỉ mục phụ trên \texttt{OrderItems(product\_id)} khiến chi phí I/O tăng 22,7$\times$ ở câu 2 bước, trong khi Neo4j chỉ cần index ở điểm neo \texttt{QpProduct(id)} rồi lần theo con trỏ quan hệ \texttt{Expand(All)} trực tiếp.
+                    (3) Ở \textbf{KB 4} (tổng hợp khối lượng lớn trên toàn bộ 300.000 dòng, ánh xạ trực tiếp báo cáo doanh thu \textbf{FR-10, FR-12}), ưu thế của SQL Server thể hiện rõ nét: ngay ở row mode (69~ms), SQL Server đã nhanh gấp 13,4$\times$ phần thực thi của Neo4j \texttt{Slotted} (927~ms), và khi bổ sung \textit{Nonclustered Columnstore Index} kích hoạt \textit{Batch Mode} (4c), thời gian giảm xuống còn \textbf{30~ms} (vượt trội \textbf{30,9$\times$} so với thời gian tiêu thụ và \textbf{36,6$\times$} so với tổng thời gian 1.097~ms của Neo4j Community).
+
+                    \paragraph{Kịch bản 5--6: Dữ liệu lệch (Parameter Sniffing) và Tái sử dụng Plan Cache:}
+                    Bảng~\ref{tab:qp-kb5-6} ghi nhận kết quả kiểm chứng tác động của phân phối dữ liệu lệch (40\% sản phẩm tập trung ở gian hàng 1) và cơ chế tham số hóa bộ nhớ đệm.
+
+                    \begin{table}[htbp]
+                    \centering
+                    \footnotesize
+                    \setlength{\tabcolsep}{3.5pt}
+                    \caption{Kết quả thực nghiệm Kịch bản 5 (Parameter Sniffing) và Kịch bản 6 (Plan Cache)}
+                    \label{tab:qp-kb5-6}
+                    \renewcommand{\arraystretch}{1.22}
+                    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+                    \toprule
+                    Kịch bản & \textbf{MS SQL Server 2022} & \textbf{Neo4j 5.26.33} \\
+                    \midrule
+                    \textbf{KB 5(a):} Top 20 SP của \texttt{sid=57} (61 SP) & \texttt{Index Seek + Key Lookup}: \textbf{197 reads}, CPU 0~ms, elapsed 0~ms & \texttt{NodeUniqueIndexSeek + Expand + Top}: \textbf{268 DB Hits}, 199~ms (198 + 1~ms) \\
+                    \textbf{KB 5(b):} \texttt{sid=1} (8.000 SP) dùng lại plan & DMV \texttt{usecounts=2} (PSP không kích hoạt ở mẫu \texttt{TOP 20 ORDER BY}): \textbf{24.516 reads}, CPU 26~ms, \textbf{27~ms} (tắt PSP cũng cho 24.516 reads, 25~ms) & Dùng lại plan (Estimated Rows cố định 100): \textbf{32.024 DB Hits}, tổng \textbf{16~ms} (3 + 13~ms) \\
+                    \textbf{KB 5(c):} \texttt{sid=1} ép lập lại plan & \texttt{OPTION (RECOMPILE)} đổi sang \texttt{Clustered Index Scan}: \textbf{1.187 reads} (giảm \textbf{20,65$\times$} I/O), CPU 9~ms, \textbf{8~ms} & \texttt{CYPHER replan=force} vẫn giữ nguyên cấu trúc plan: \textbf{32.024 DB Hits}, tổng 202~ms (119 + 83~ms) \\
+                    \textbf{KB 6:} Literal vs Tham số & 6a compile lần 1: 6~ms $\rightarrow$ lần 2: 0~ms (34 reads). DMV 6b literal: \textbf{20 entries} (\texttt{usecounts=20}); 6c \texttt{sp\_\allowbreak executesql}: \textbf{1 entry} (\texttt{usecounts=20}) & Tự tham số hóa \texttt{\$autoint\_0}, \texttt{\$autostring\_1}: \texttt{id=1} lần 1 (187~ms) $\rightarrow$ lần 2 (\textbf{2~ms}, 32 Hits); \texttt{id=2, 3} dùng lại plan (15~ms, 71~ms). Đổi kiểu \texttt{id='1'} thành \texttt{\$autostring\_0} $\rightarrow$ miss cache (\textbf{189~ms}, 1 Hit) \\
+                    \bottomrule
+                    \end{tabularx}
+                    \end{table}
+
+                    \textbf{Phân tích KB 5--6:}
+                    Trong \textbf{KB 5}, cả hai hệ quản trị đều tái sử dụng kế hoạch của gian hàng nhỏ (\texttt{sid=57}) cho gian hàng lớn (\texttt{sid=1}), nhưng hệ quả khác nhau: trên SQL Server, tái sử dụng \texttt{Index Seek + Key Lookup} 8.000 lần khiến số trang đọc phình lên \textbf{24.516 reads} (gấp 20,65$\times$ kích thước toàn bảng 1.187 trang); chỉ định \texttt{OPTION (RECOMPILE)} giúp optimizer chọn quét tuần tự còn 1.187 reads và giảm thời gian thực thi hơn 3$\times$ (27~ms $\rightarrow$ 8~ms). Trên Neo4j, vì chỉ có một đường truy cập từ nút \texttt{QpSeller} qua \texttt{SOLD\_BY}, \texttt{CYPHER replan=force} cho ra cùng một hình dạng kế hoạch (32.024 DB Hits) và chỉ tốn thêm chi phí biên dịch lại (119~ms). Ở \textbf{KB 6}, SQL Server tách 20 câu ad-hoc chứa literal khác nhau thành 20 mục cache riêng gây phình bộ nhớ đệm (cần \texttt{sp\_\allowbreak executesql} để gom về 1 mục), còn Neo4j tự động chuẩn hóa literal sang \texttt{\$autoint\_0} ở tầng AST nên vẫn dùng chung kế hoạch, nhưng lập tức tạo mục cache mới khi kiểu tham số đổi từ số nguyên sang chuỗi (\texttt{\$autostring\_0}).
+
+                    \paragraph{Kịch bản 7: Duyệt đồ thị độ sâu thay đổi ($k = 1\ldots4$):}
+                    Kịch bản 7 tìm tập các sản phẩm khác nhau liên kết với sản phẩm 777 trong tối đa $k$ bước ``mua cùng'' (mỗi bước tương ứng 2 cạnh \texttt{CONTAINS} qua một đơn hàng, $k \in \{1, 2, 3, 4\}$). Kết quả \texttt{reachable} (\textbf{22 / 667 / 12.503 / 19.999}) trùng khớp tuyệt đối giữa 3 cách cài đặt: SQL Recursive CTE (7a), thủ tục BFS viết tay bằng bảng tạm \texttt{\#visited} + \texttt{NOT EXISTS} (7b), và Cypher \texttt{[:CONTAINS*1..2k]} + \texttt{WITH DISTINCT y} (Neo4j 7a), được trình bày trong Bảng~\ref{tab:qp-kb7}.
+
+                    \begin{table}[htbp]
+                    \centering
+                    \footnotesize
+                    \setlength{\tabcolsep}{3.5pt}
+                    \caption{Kết quả thực nghiệm Kịch bản 7: Duyệt độ sâu thay đổi ($k = 1\ldots4$) từ sản phẩm 777}
+                    \label{tab:qp-kb7}
+                    \renewcommand{\arraystretch}{1.22}
+                    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X}
+                    \toprule
+                    \textbf{$k$} & \textbf{Reachable} & \textbf{SQL 7a: Recursive CTE} & \textbf{SQL 7b: Thủ tục BFS} & \textbf{Neo4j 7a: \texttt{[:CONTAINS*1..2k]}} \\
+                    \midrule
+                    1 & 22 & 22 dòng TG; 176 reads (Worktable 140 + OI 36); \textbf{1~ms} & OI 36 + \texttt{\#visited} 117 reads; \textbf{4,10~ms} & \texttt{VarLengthExpand\allowbreak(Pruning,\allowbreak BFS,\allowbreak All)}: 104 Hits; 4,6~KB; consume \textbf{1~ms} \\
+                    2 & 667 & 700 dòng TG; 5.496 reads (4.340 + 1.156); \textbf{16~ms} & OI 1.261 + \texttt{\#visited} 1.358 reads; \textbf{12,22~ms} & 3.133 DB Hits; 66,3~KB; consume \textbf{4~ms} (tổng 125~ms) \\
+                    3 & 12.503 & 22.754 dòng TG; 173.293 reads (136.796 + 36.497); \textbf{497~ms} & OI 3.880 + \texttt{\#visited} 25.356 reads; \textbf{163,67~ms} & 82.947 DB Hits; 1,97~MB; consume \textbf{102~ms} (tổng 232~ms) \\
+                    4 & 19.999 & 727.558 dòng TG; \textbf{5.538.730 reads}; \textbf{15.484~ms} (khoảng 15,5~s) & OI 4.946 + \texttt{\#visited} 41.559 reads (tổng 46.505); \textbf{462,59~ms} & \textbf{820.215 DB Hits}; 7,60~MB; consume \textbf{480~ms} (tổng 600~ms) \\
+                    \bottomrule
+                    \end{tabularx}
+                    \end{table}
+
+                    \textbf{Phân tích KB 7:}
+                    (1) Với hệ số phân nhánh $\approx 30$ mỗi bước mua cùng, SQL Server không cho phép dùng \texttt{DISTINCT} hay \texttt{GROUP BY} trong nhánh đệ quy của CTE, khiến \textbf{SQL 7a} phải vật chất hóa toàn bộ \textbf{727.558} đường đi trung gian ở $k=4$, tiêu tốn \textbf{5.538.730 logical reads} và mất \textbf{15.484~ms}.
+                    (2) Khi lập trình viên tự viết thủ tục BFS theo tầng (\textbf{SQL 7b}, 25 dòng T-SQL với \texttt{\#visited}), tổng logical reads giảm \textbf{119,1$\times$} xuống còn 46.505 reads và thời gian đạt \textbf{462,59~ms} (nhanh hơn CTE \textbf{33,5$\times$}).
+                    (3) Ngược lại, chỉ với 4 dòng Cypher khai báo (\textbf{Neo4j 7a}), Cypher Planner tự động phát hiện truy vấn chỉ cần tập nút đích phân biệt và chọn toán tử cắt tỉa \texttt{VarLengthExpand\allowbreak(Pruning,\allowbreak BFS,\allowbreak All)}: chỉ tốn \textbf{480~ms} tiêu thụ (\textbf{600~ms} tổng, gồm cả 120~ms lập plan; ở $k=1$, \texttt{cypher-shell} ghi nhận sai số đồng hồ $-590$~ms ở pha lập plan nên chỉ tính pha consume 1~ms). Để đối chứng, \textbf{Neo4j 7b} tại $k=3$ yêu cầu thêm \texttt{count(*)} buộc planner bỏ cắt tỉa về \texttt{VarLengthExpand(All)}, phải liệt kê \textbf{20.258} đường đi (ít hơn 22.754 của SQL CTE vì Neo4j cấm đi lặp lại cùng một quan hệ trong một đường đi).
+
+                    % ----------------------------------------------------------------------------
+                    \subsubsection{Đánh giá tổng hợp và liên hệ nghiệp vụ NovaMart}
+                    \label{subsubsec:qp-conclusion}
+
+                    Bảng~\ref{tab:qp-summary-matrix} ánh xạ trực tiếp kết quả đối chứng xử lý truy vấn vào các chức năng nghiệp vụ của nền tảng \textbf{NovaMart}.
+
+                    \begin{table}[htbp]
+                    \centering
+                    \footnotesize
+                    \setlength{\tabcolsep}{4pt}
+                    \caption{Khuyến nghị lựa chọn DBMS theo nhóm truy vấn trên nền tảng NovaMart}
+                    \label{tab:qp-summary-matrix}
+                    \renewcommand{\arraystretch}{1.22}
+                    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+                    \toprule
+                    Nhóm truy vấn / FR & \textbf{Kịch bản đại diện} & \textbf{Lựa chọn tối ưu} & \textbf{Cơ sở kỹ thuật từ thực nghiệm} \\
+                    \midrule
+                    Tra cứu điểm & KB 1 (\textbf{FR-02}) & Tương đương & Có chỉ mục đều đạt mức O(1) I/O (5 reads / 5 DB Hits) \\
+                    Join cố định 3--5 bảng & KB 2 (\textbf{FR-05}) & \textbf{SQL Server} & 70 reads (1~ms); tận dụng tốt khóa ngoại và plan cache ổn định \\
+                    Tổng hợp lớn, báo cáo doanh thu & KB 4 (\textbf{FR-10, FR-12}) & \textbf{SQL Server} & Nhanh hơn \textbf{13,4$\times$} ở Row mode và \textbf{$>30\times$} khi bật Columnstore Batch Mode \\
+                    Truy vấn tham số dữ liệu lệch & KB 5 (\textbf{FR-01, FR-07}) & \textbf{SQL Server} & Có PSP (2022+), \texttt{RECOMPILE}, Query Store và các cơ chế IQP \\
+                    Duyệt đồ thị độ sâu biến thiên & KB 3, KB 7 (Gợi ý / chống gian lận) & \textbf{Neo4j} & Cypher khai báo ngắn gọn, tự dùng \texttt{VarLengthExpand\allowbreak(Pruning,\allowbreak BFS,\allowbreak All)}, tránh viết BFS thủ công \\
+                    \bottomrule
+                    \end{tabularx}
+                    \end{table}
+
+                    \textbf{Giới hạn thực nghiệm và kết luận:}
+                    Kết quả đo Neo4j được thực hiện trên bản Community nên chỉ sử dụng \texttt{Slotted runtime}; trên bản Enterprise với \texttt{Pipelined} hoặc \texttt{Parallel runtime}, hiệu năng các truy vấn tổng hợp trên Neo4j có thể cải thiện đáng kể. Toàn bộ số đo sử dụng log văn bản từ \texttt{STATISTICS IO/TIME} và \texttt{cypher-shell PROFILE} trên hai container đơn máy (2 CPU). Tổng kết lại, \textbf{MS SQL Server} vượt trội rõ rệt cho các truy vấn lõi thương mại điện tử của NovaMart (join nhiều bảng, tổng hợp doanh thu, kiểm soát kế hoạch khi dữ liệu lệch), còn \textbf{Neo4j} là lựa chọn lý tưởng cho bài toán gợi ý sản phẩm theo đồ thị mua chung nhiều bước hoặc phát hiện mạng lưới gian lận trong kiến trúc \textit{Polyglot Persistence}.
+                    \clearpage

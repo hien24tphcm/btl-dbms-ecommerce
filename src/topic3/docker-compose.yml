@@ -1,0 +1,64 @@
+# Môi trường demo Query Processing: MSSQL 2022 (Developer) vs Neo4j 5.26 (Community)
+#
+#   docker compose up -d          # khởi động cả hai (lần đầu tải image ~2 GB)
+#   docker compose ps             # đợi cả hai ở trạng thái "healthy"
+#   docker compose down           # dừng (giữ dữ liệu)   |  down -v  => xoá luôn volume
+#
+# Dùng cổng host KHÁC demo Transaction (txdemo: 1433 / 7474 / 7687) để hai demo chạy song song được.
+# Đổi cổng qua biến môi trường nếu bị trùng: QP_MSSQL_PORT  QP_NEO4J_HTTP_PORT  QP_NEO4J_BOLT_PORT
+# Số CPU cấp cho MỖI container: QP_CPUS (mặc định 2, không được vượt số lõi của máy)
+#
+# Kết nối:
+#   SSMS / Azure Data Studio : Server = localhost,1434   Login = sa   Password = Password_123#  (Trust server certificate)
+#   Neo4j Browser            : http://localhost:7475     Connect URL = bolt://localhost:7688   neo4j / password123
+
+name: qpdemo
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: qpdemo_mssql
+    ports:
+      - "${QP_MSSQL_PORT:-1434}:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer               # Developer = đủ tính năng Enterprise (batch mode on rowstore, PSP...)
+      MSSQL_SA_PASSWORD: ${MSSQL_PASSWORD:-Password_123#}
+      MSSQL_MEMORY_LIMIT_MB: "2048"      # giới hạn bộ nhớ SQL Server, ghi vào báo cáo phần môi trường
+    cpus: ${QP_CPUS:-2}                  # cố định số CPU cho cả hai DBMS => so sánh công bằng; ghi vào báo cáo
+    volumes:
+      - qp_mssql_data:/var/opt/mssql
+      - ./:/demo:ro                      # script nằm ở /demo/qp_mssql_demo.sql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q 'SELECT 1' -b -o /dev/null || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  neo4j:
+    image: neo4j:5.26-community          # LTS; hỗ trợ cú pháp CALL (x) { ... } (cần >= 5.23)
+    container_name: qpdemo_neo4j
+    ports:
+      - "${QP_NEO4J_HTTP_PORT:-7475}:7474"
+      - "${QP_NEO4J_BOLT_PORT:-7688}:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-password123}
+      NEO4J_server_memory_heap_initial__size: 1g
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 512m      # đủ chứa toàn bộ dữ liệu demo (~500K quan hệ)
+      NEO4J_server_bolt_advertised__address: localhost:${QP_NEO4J_BOLT_PORT:-7688}   # để Browser tự điền đúng cổng bolt
+    cpus: ${QP_CPUS:-2}
+    volumes:
+      - qp_neo4j_data:/data
+      - ./:/demo:ro                      # script nằm ở /demo/qp_neo4j_demo.cypher
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  qp_mssql_data:
+  qp_neo4j_data:
